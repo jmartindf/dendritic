@@ -41,10 +41,15 @@ in
       i18n.defaultLocale = myLocale;
     };
 
-    homeManager = {
-      home.stateVersion = "23.11";
-      # targets.darwin.defaults.NSGlobalDomain.AppleLocale = myLocale;
-    };
+    homeManager =
+      { pkgs, ... }:
+      let
+        inherit (pkgs.stdenv) isDarwin;
+      in
+      {
+        home.stateVersion = "23.11";
+        targets.darwin.defaults.NSGlobalDomain.AppleLocale = lib.mkIf isDarwin myLocale;
+      };
   };
 
 }
