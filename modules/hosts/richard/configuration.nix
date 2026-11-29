@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025–2026 Joe Martin <joe@desertflood.com>
+# SPDX-License-Identifier: BlueOak-1.0.0
 #  nix build .#.nixosConfigurations.richard.config.system.build.isoImage
 #  nix run github:nix-community/nixos-generators -- -f proxmox-lxc --system x86_64-linux --flake .#richard
 {

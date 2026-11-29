@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025–2026 Joe Martin <joe@desertflood.com>
+# SPDX-License-Identifier: BlueOak-1.0.0
 { inputs, ... }:
 {
   df.machines.qemu-guest.nixos =
