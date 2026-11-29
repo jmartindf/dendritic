@@ -17,8 +17,9 @@
 
     includes = [
       df.base.dns
-      df.base.openssh
+      df.base.home-manager
       df.base.nix-config
+      df.base.openssh
       df.base.security
       df.cli
       df.cli.foundation

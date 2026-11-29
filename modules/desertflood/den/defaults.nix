@@ -10,11 +10,6 @@ let
 in
 {
 
-  # Home Manager is enabled on a host when one of its users has the
-  # `homeManager` class. Users used to default to that class; they now
-  # default to `user`, so opt every user back in.
-  den.schema.user.classes = lib.mkDefault [ "homeManager" ];
-
   den.default = {
 
     includes = [

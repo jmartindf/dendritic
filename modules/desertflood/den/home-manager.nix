@@ -1,46 +1,39 @@
 # SPDX-FileCopyrightText: 2025 Joe Martin <joe@desertflood.com>
 # SPDX-License-Identifier: BlueOak-1.0.0
 {
-  den,
   inputs,
+  lib,
   ...
 }:
 let
-  osContext =
-    { host }:
-    {
-      ${host.class} = {
-        config = {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            overwriteBackup = true;
-          };
-        };
-      };
-    };
+  home-manager = {
+    nixos.home-manager = nixDarwinHomeManager;
+    darwin.home-manager = nixDarwinHomeManager;
 
-  homeContext =
-    {
-      host,
-      user,
-    }:
-    {
-      homeManager = builtins.traceVerbose "enable home-manager for ${user.userName}@${host.name}" {
-        # Let Home Manager install and manage itself.
-        programs.home-manager.enable = true;
-      };
-    };
+    # Let Home Manager install and manage itself.
+    homeManager.programs.home-manager.enable = true;
+  };
+
+  nixDarwinHomeManager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    backupFileExtension = "backup";
+    overwriteBackup = true;
+  };
 in
 {
-
   imports = [ inputs.home-manager.flakeModules.home-manager ];
 
   config = {
 
-    den.schema.host.includes = [ osContext ];
-    df.base.includes = [ homeContext ];
+    # Home Manager is enabled on a host when one of its users has the
+    # `homeManager` class. Users used to default to that class; they now
+    # default to `user`, so opt every user back in.
+    den.schema.user.classes = lib.mkDefault [ "homeManager" ];
+
+    df.base = {
+      inherit home-manager;
+    };
 
     flake-file.inputs.home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
