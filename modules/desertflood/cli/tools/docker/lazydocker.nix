@@ -7,26 +7,22 @@ let
     nixos =
       { pkgs, ... }:
       {
-        config.environment.systemPackages =
-          (builtins.traceVerbose "df.cli.tools.docker.lazydocker nixos active")
-            [
-              pkgs.lazydocker
-            ];
+        config.environment.systemPackages = [
+          pkgs.lazydocker
+        ];
       };
 
-    homeManager.config.programs.lazydocker =
-      builtins.traceVerbose "df.cli.tools.docker.lazydocker homeManager active"
-        {
-          enable = true;
+    homeManager.config.programs.lazydocker = {
+      enable = true;
 
-          settings.customCommands.containers = [
-            {
-              name = "shell";
-              attach = true;
-              command = "docker exec -it {{ .Container.ID }} /bin/sh";
-            }
-          ];
-        };
+      settings.customCommands.containers = [
+        {
+          name = "shell";
+          attach = true;
+          command = "docker exec -it {{ .Container.ID }} /bin/sh";
+        }
+      ];
+    };
   };
 in
 {

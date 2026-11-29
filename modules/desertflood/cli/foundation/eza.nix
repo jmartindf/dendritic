@@ -1,15 +1,13 @@
 _:
 let
   eza = {
-    nixos = { host, pkgs, ... }: {
-      environment =
-        builtins.traceVerbose "nixos configuring eza for ${host.name} as part of df.cli.foundation.eza"
-          {
-            shellAliases = ezaAliases;
-            systemPackages = [
-              pkgs.eza # modern, maintained replacement for ls
-            ];
-          };
+    nixos = { pkgs, ... }: {
+      environment = {
+        shellAliases = ezaAliases;
+        systemPackages = [
+          pkgs.eza # modern, maintained replacement for ls
+        ];
+      };
 
       programs.fish.interactiveShellInit = ezaFishFunctions;
     };
@@ -18,7 +16,7 @@ let
       environment = {
         shellAliases = ezaAliases;
 
-        systemPackages = builtins.traceVerbose "coreutils.darwin active" [
+        systemPackages = [
           pkgs.eza # modern, maintained replacement for ls
         ];
       };

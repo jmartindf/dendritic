@@ -15,17 +15,12 @@ in
   df.docker-server = {
     nixos =
       { host, ... }:
-      let
-        inherit (host.desertflood) defaultUser;
-      in
-      builtins.traceVerbose "implicit nixos module for configuring ${username} user" {
-        users.users.${username} =
-          builtins.traceVerbose "implicit module is evaluating users.users.${username}"
-            {
-              isNormalUser = true;
-              extraGroups = [ "docker" ];
-              openssh.authorizedKeys.keys = defaultUser.authorizedKeys;
-            };
+      {
+        users.users.${username} = {
+          isNormalUser = true;
+          extraGroups = [ "docker" ];
+          openssh.authorizedKeys.keys = host.desertflood.defaultUser.authorizedKeys;
+        };
       };
   };
 

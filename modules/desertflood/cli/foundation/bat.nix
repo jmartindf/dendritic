@@ -6,7 +6,6 @@ let
 
     nixos =
       { pkgs, ... }:
-      # builtins.traceVerbose "evaluating bat aspect on ${host.name} as part of df.cli.foundation.bat" {
       {
         programs.bat = {
           enable = true;

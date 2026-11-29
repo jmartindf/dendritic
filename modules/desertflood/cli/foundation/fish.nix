@@ -6,17 +6,12 @@ let
   fish = {
     nixos =
       {
-        host,
         config,
         pkgs,
         ...
       }:
       {
-        environment =
-          builtins.traceVerbose "nixos configuring fish for ${host.name} as part of df.cli.foundation.fish"
-            {
-              etc."bashrc.local".text = shellLaunchFish config pkgs;
-            };
+        environment.etc."bashrc.local".text = shellLaunchFish config pkgs;
 
         programs = {
           fish = {
@@ -31,14 +26,11 @@ let
       programs.fish.enable = true;
     };
 
-    homeManager = { host, user, ... }: {
-      programs.fish =
-        builtins.traceVerbose "configuring fish for ${user.userName}@${host.name} as part of df.cli._.fish"
-          {
-            enable = true;
-            generateCompletions = false; # Generating completions from man pages is slow and mostly unnecessary
-          };
+    homeManager.programs.fish = {
+      enable = true;
+      generateCompletions = false; # Generating completions from man pages is slow and mostly unnecessary
     };
+
   };
 
   shellLaunchFish =

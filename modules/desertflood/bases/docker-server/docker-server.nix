@@ -30,22 +30,20 @@
       df.cli.tools.docker # Useful tools such as lazydocker
     ];
 
-    nixos =
-      { pkgs, ... }:
-      builtins.traceVerbose "df.docker-server active" {
-        environment.systemPackages = [
-          pkgs.docker-color-output
-          pkgs.docker_29
-          pkgs.local.vackup
-        ];
+    nixos = { pkgs, ... }: {
+      environment.systemPackages = [
+        pkgs.docker-color-output
+        pkgs.docker_29
+        pkgs.local.vackup
+      ];
 
-        virtualisation.docker = {
-          enable = true;
-          package = pkgs.docker_29;
-          logDriver = "journald";
-          storageDriver = "overlay2";
-          enableOnBoot = true;
-        };
+      virtualisation.docker = {
+        enable = true;
+        package = pkgs.docker_29;
+        logDriver = "journald";
+        storageDriver = "overlay2";
+        enableOnBoot = true;
       };
+    };
   };
 }

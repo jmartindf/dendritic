@@ -41,7 +41,7 @@
     nixos =
       { host, ... }:
       {
-        config = builtins.traceVerbose "df.server.nixos active" {
+        config = {
 
           users.users.root.openssh.authorizedKeys.keys = host.desertflood.defaultUser.authorizedKeys;
 

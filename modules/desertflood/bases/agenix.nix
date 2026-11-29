@@ -6,7 +6,7 @@
       cfg = config;
     in
     {
-      imports = builtins.traceVerbose "df.agenix.nixos active" [
+      imports = [
         inputs.agenix.nixosModules.default
         inputs.agenix-rekey.nixosModules.default
       ];
