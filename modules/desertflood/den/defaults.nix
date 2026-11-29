@@ -10,41 +10,51 @@ let
 in
 {
 
-  den.default = {
+  den = {
 
-    includes = [
-      df.lix
-      df.nixpkgs
-      df.agenix
-      # define users at OS and Home levels.
-      den.batteries.define-user
-      # enable specific unfree packages
-      (den.batteries.unfree [
-        "1password-cli"
-        "sftpgo"
-      ])
-    ];
+    # Host-only: den.default is walked at the host and at each user, so a
+    # { host } aspect there would apply once per user too. Instead, include
+    # at the host level and at the user level. The user level won't re-walk
+    # the host classes
+    schema.host.includes = [ df.base ];
+    schema.user.includes = [ df.base ];
 
-    darwin = {
-      system.stateVersion = 5;
-      time.timeZone = myTimezone;
-    };
+    default = {
 
-    nixos = {
-      system.stateVersion = "25.05";
-      time.timeZone = myTimezone;
-      i18n.defaultLocale = myLocale;
-    };
+      includes = [
+        df.lix
+        df.nixpkgs
+        df.agenix
+        # define users at OS and Home levels.
+        den.batteries.define-user
+        # enable specific unfree packages
+        (den.batteries.unfree [
+          "1password-cli"
+          "sftpgo"
+        ])
+      ];
 
-    homeManager =
-      { pkgs, ... }:
-      let
-        inherit (pkgs.stdenv) isDarwin;
-      in
-      {
-        home.stateVersion = "23.11";
-        targets.darwin.defaults.NSGlobalDomain.AppleLocale = lib.mkIf isDarwin myLocale;
+      darwin = {
+        system.stateVersion = 5;
+        time.timeZone = myTimezone;
       };
+
+      nixos = {
+        system.stateVersion = "25.05";
+        time.timeZone = myTimezone;
+        i18n.defaultLocale = myLocale;
+      };
+
+      homeManager =
+        { pkgs, ... }:
+        let
+          inherit (pkgs.stdenv) isDarwin;
+        in
+        {
+          home.stateVersion = "23.11";
+          targets.darwin.defaults.NSGlobalDomain.AppleLocale = lib.mkIf isDarwin myLocale;
+        };
+    };
   };
 
 }
