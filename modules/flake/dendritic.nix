@@ -10,7 +10,7 @@
   config = {
 
     flake-file.inputs = {
-      den.url = "github:denful/den/v0.20.0";
+      den.url = "github:denful/den/890c5a3405856570ced052811d064b0a06e4ba61";
 
       dendrix = {
         url = "github:vic/dendrix";
