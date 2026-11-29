@@ -1,5 +1,35 @@
-{ den, ... }:
+_:
 let
+  eza = {
+    nixos = { host, pkgs, ... }: {
+      environment =
+        builtins.traceVerbose "nixos configuring eza for ${host.name} as part of df.cli.foundation.eza"
+          {
+            shellAliases = ezaAliases;
+            systemPackages = [
+              pkgs.eza # modern, maintained replacement for ls
+            ];
+          };
+
+      programs.fish.interactiveShellInit = ezaFishFunctions;
+    };
+
+    darwin = { pkgs, ... }: {
+      environment = {
+        shellAliases = ezaAliases;
+
+        systemPackages = builtins.traceVerbose "coreutils.darwin active" [
+          pkgs.eza # modern, maintained replacement for ls
+        ];
+      };
+
+      programs.fish.interactiveShellInit = ezaFishFunctions;
+    };
+
+    homeManager.programs.fish = {
+    };
+  };
+
   ezaAliases = {
     ls = "eza";
     ll = "eza -l";
@@ -49,62 +79,9 @@ let
           ez $argv
       end
     '';
-
-  osContext =
-    { host }:
-    {
-      nixos =
-        { pkgs, ... }:
-        {
-          config = {
-            environment =
-              builtins.traceVerbose
-                "${host.class} system configuring eza for ${host.name} as part of df.cli._.eza"
-                {
-                  shellAliases = ezaAliases;
-                  systemPackages = [
-                    pkgs.eza # modern, maintained replacement for ls
-                  ];
-                };
-
-            programs.fish.interactiveShellInit = ezaFishFunctions;
-          };
-        };
-
-      darwin =
-        { pkgs, ... }:
-        {
-          config = {
-
-            environment = {
-              shellAliases = ezaAliases;
-
-              systemPackages = builtins.traceVerbose "coreutils.darwin active" [
-                pkgs.eza # modern, maintained replacement for ls
-              ];
-            };
-
-            programs.fish.interactiveShellInit = ezaFishFunctions;
-          };
-        };
-
-    };
-
-  homeContext =
-    { user, ... }:
-    {
-      homeManager = _: {
-        config = {
-          programs = {
-            fish = {
-
-            };
-          };
-        };
-      };
-    };
 in
 {
-  den.schema.host.includes = [ osContext ];
-  df.cli.includes = [ homeContext ];
+  df.cli.foundation = {
+    inherit eza;
+  };
 }
