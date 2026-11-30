@@ -35,8 +35,8 @@ in
     };
 
     flake-file.inputs = {
-      nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-      nixpkgs-darwin.url = "https://channels.nixos.org/nixpkgs-26.05-darwin/nixexprs.tar.zst";
+      nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+      nixpkgs-darwin.url = "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst"; # darwin is a first-class system in 26.11+
       nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
       nixpkgs-lib.url = "github:nix-community/nixpkgs.lib";
     };

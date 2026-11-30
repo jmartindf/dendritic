@@ -29,8 +29,6 @@ _: {
 
           age.secrets.ntfy-sh-secrets = {
             rekeyFile = ./secrets.env.age;
-            owner = "ntfy-sh";
-            group = "ntfy-sh";
           };
 
           services.ntfy-sh = {
@@ -44,12 +42,8 @@ _: {
               auth-default-access = "deny-all";
               upstream-base-url = "https://ntfy.sh";
             };
+            environmentFile = nixOScfg.age.secrets.ntfy-sh-secrets.path;
           };
-
-          systemd.services.ntfy-sh = {
-            serviceConfig.EnvironmentFile = nixOScfg.age.secrets.ntfy-sh-secrets.path;
-          };
-
         };
     };
 }

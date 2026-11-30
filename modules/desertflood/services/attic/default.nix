@@ -71,7 +71,9 @@ in
             };
 
             database = {
-              url = "postgres://${atticUser}/${atticUser}?host=/run/postgresql";
+              # include username in connection string, per
+              # https://github.com/zhaofengli/attic/issues/352
+              url = "postgres://${atticUser}@localhost/${atticUser}?host=/run/postgresql";
             };
 
             storage = {

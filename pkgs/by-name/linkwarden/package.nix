@@ -86,12 +86,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
           substitutions = [
             "--replace-fail"
             "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-            "9" # yarn-berry.lockfileVersion, once on Nix OS 26.11
+            yarn-berry.lockfileVersion
           ];
         })
       }
     '';
-    hash = "sha256-sQri9PnywzTjyzc6Ggsx3oLPG66EuxNsJR5+7D7JVpI=";
+    hash = "sha256-gMs6pv3A/7vf3IK0Mei3LHJdpaNeeUo72f1GZp4pQWs=";
   };
 
   patches = [
@@ -110,7 +110,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   missingHashes = ./missing-hashes.json;
   yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes patches;
-    hash = "sha256-NI0bEtlyyi3lCtZJZgoA5KDRTanWArnbcT9dAjN0McY=";
+    hash = "sha256-sw6dthjqXveV0tBRYBnn3Bu0CHhWU4IMfqOT5aLKxMo=";
   };
 
   nativeBuildInputs = [

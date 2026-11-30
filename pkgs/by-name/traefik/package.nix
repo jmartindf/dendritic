@@ -1,12 +1,12 @@
 {
   lib,
   fetchzip,
-  buildGo125Module,
+  buildGoModule,
   nixosTests,
   nix-update-script,
 }:
 
-buildGo125Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "traefik";
   version = "3.6.13";
 
