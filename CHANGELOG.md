@@ -7,15 +7,59 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 (as much as possible for something that is a collection of system
 configurations).
 
-## [unreleased] - undated
+## [0.8.0] - 2026-11-29
 
-### Changes
+### Updates
 
-- chore: update dependencies
-- refactor: remove unused node_exporter
-- refactor: remove hostInfo options
-- fix(deploy-rs): deploy all systems, but only the live ones
-- feat(richard): mark as live
+- update flake dependencies
+
+### Refactoring
+
+- remove hostInfo options
+- set domains at the den.host level
+- disable unused modules
+- convert all services to Den aspects
+- move france settings from host to aspect
+- split the traefik module for clarity
+- split the webserv module for clarity
+- move traefik config -> aspects
+- move france's caddy settings to caddy service aspect
+- remove flakeCfg usage everywhere
+- remove all desertflood.networking.services options
+- convert all flake modules to den aspects
+- remove all flake.modules.nixos/darwin attrsets
+- remove last custom enable options
+- DRY up repeated server config
+- split df.base into targeted aspects
+- create df.cli.foundation
+- create df.base.home-manager
+- include df.base from den/defaults
+- df.cli.tools.docker
+- move files around
+
+### Features
+
+- richard: mark as live
+- traefik: Den quirk to compile app rules
+- traefik: quirks for services and routers
+- webserv: traefik service for static files
+- aspect for france-hosted static sites
+- homeassistant-remote: init aspect
+- taskchampion-sync: init aspect
+
+### Fixes
+
+- deploy-rs: deploy only the live systems
+- home-manager: set locale on Darwin
+- update den to stop host/user pollution
+
+### Docs
+
+- add/update copyright lines
+
+### Style
+
+- remove all traceVerbose calls
 
 
 ## [0.7.9] - 2026-11-21
