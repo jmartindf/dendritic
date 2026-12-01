@@ -36,7 +36,7 @@
       };
     };
     authentik-nix = {
-      url = "github:nix-community/authentik-nix/version/2026.8.6";
+      url = "github:nix-community/authentik-nix/version/2026.8.7";
       inputs = {
         flake-compat.follows = "flake-compat";
         flake-parts.follows = "flake-parts";
