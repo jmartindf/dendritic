@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 (as much as possible for something that is a collection of system
 configurations).
 
+## [0.9.0] - 2026-12-01
+
+### Features
+
+- update to Nix OS 26.11
+- authentik 2026.8.6 -> 2026.8.7
+
+### Notable Software Updates
+
+- 1password-cli:   2.34.0 -> 2.42.0
+- fish:   4.7.1 -> 4.9.3
+- just:   1.51.0 -> 1.59.0
+- traefik:   3.7.16 -> 3.8.0
+- direnv:   2.37.1 -> 2.38.2
+- docker-buildx:   0.31.1 -> 0.38.1
+- docker-compose:   5.6.1 -> 5.7.1
+- fd:   10.4.2 -> 10.5.2
+- fuse:   2.9.9 -> 3.18.2
+- gcc:   15.3.0 -> 16.2.0
+- glow:   2.1.2 -> 3.0.0
+- grafana-alloy:   1.16.0 -> 1.22.0
+- gum:   0.17.0 -> 2.0.2
+- less:   692 -> 710
+- nix:   2.34.9 -> 2.35.6
+- nixos-rebuild-ng:   26.05 -> 26.11
+- ntfy-sh:   2.26.0 -> 2.38.1
+- python3:   3.13.18, 3.14.10 -> 3.14.10
+- ripgrep:   15.1.0 -> 15.2.0
+- step-ca:   0.29.0 -> 0.30.2
+- step-cli:   0.30.2 -> 0.31.0
+- tailscale:   1.104.5 -> 1.104.7
+
+
 ## [0.8.0] - 2026-11-29
 
 ### Updates
